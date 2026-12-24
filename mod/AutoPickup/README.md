@@ -1,28 +1,50 @@
-# Auto Pickup 1.0.0
+# Auto Pickup 2.6.0
 
-Automatically collects nearby eligible ammo, currency, and consumables in Borderlands 2. Equipment pickup is optional and **Off by default**. Stock inventory checks and identified protected mission-item exclusions remain in place.
+Collects nearby ammo, money, health and other consumables for you in Borderlands 2 and Borderlands: The Pre-Sequel.
 
-## Install or update
+## Install
 
-1. Exit the game. Back up `sdk_mods/AutoPickup/` and saved SDK settings such as `AutoPickup.json`.
-2. Extract the matching **Player ZIP** into `Borderlands 2/sdk_mods/`, replacing the old folder. Remove duplicate/numbered installations; do not use GitHub's source archive.
-3. Confirm `sdk_mods/AutoPickup/__init__.py`, restart the game, and review options in the SDK Mods menu.
+You need the [Willow2 Mod Manager](https://bl-sdk.github.io/willow2-mod-db/) for your game.
 
-Restore your folder and settings backup to roll back.
+1. Close the game.
+2. Delete the `sdk_mods/AutoPickup` folder if you have an older version. Your settings are stored separately and are kept.
+3. Download the ZIP from the [Releases page](https://github.com/PeytonBlakeslee/AutoPickup/releases) and extract it into the game's `sdk_mods` folder, so that `sdk_mods/AutoPickup/__init__.py` exists.
+4. Start the game and open the Mods menu. Enable Auto Pickup if it isn't already.
 
-## Settings and quick toggle
+GitHub's own "Source code" downloads can't be installed.
 
-- **Pickup Behavior:** Frequency 5 Hz and radius 100% by default.
-- **Equipment:** Gear categories and self-dropped gear Off by default; minimum rarity Any.
-- **Consumables & Currency:** Supported resource categories On by default.
-- **Toggle Auto Pickup:** Optional keyboard/controller keybind, unbound by default. Changes live Enabled state for this session; the SDK Mods Enabled option controls the saved startup preference.
+To uninstall, close the game and delete the `sdk_mods/AutoPickup` folder.
 
-The game's normal pickup remains available. Capacity limits and excluded items can prevent collection.
+Containers aren't opened for you. Mission items, ECHO logs, items with a price, and items still held by an NPC, slot machine or vending machine are left alone. Anything you have no room for stays on the ground, and is collected once you do.
 
-## Compatibility and safety
+## Settings
 
-Windows BL2 single-player is the primary Player target. Co-op joining clients and TPS are experimental and not fully verified; Proton/Wine is unverified; native Linux BL2 is unsupported by this package.
+Changes apply immediately, including to loot already on the ground.
 
-**TPS:** Avoid Grinder, chest, and scripted reward sequences. Scripted origin cannot always be identified once a pickup is ownerless.
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Pickup Frequency (Hz) | 5 | How many times per second nearby loot is checked. |
+| Pickup Radius (%) | 100 | Reach compared to the game's normal pickup distance. |
+| Minimum Gear Rarity | Any | Skips gear below this rarity. |
+| Weapons, Shields, Grenade Mods, Class Mods, Relics / Oz Kits | Off | Which equipment to collect. |
+| Pick Up Self-Dropped Gear | Off | Also collects gear thrown out of a backpack. |
+| Ammo, money, DLC currencies, health and consumables | On | Which resources to collect. |
+| Toggle Auto Pickup | No key | Switches the mod on or off until you close the game. |
+| Reset to Defaults | | Resets everything except the key. |
 
-For more detail and troubleshooting, see the [Auto Pickup user guide](https://github.com/PeytonBlakeslee/AutoPickup/blob/main/docs/USER_GUIDE.md).
+The **Enabled** option in the Mods menu is what's remembered for the next launch; the toggle key doesn't change it.
+
+## Good to know
+
+- Pickup pauses while the Grinder is open in The Pre-Sequel.
+- As a co-op guest, the game doesn't say which gear you threw yourself. Gear that appears within two seconds of you throwing something is treated as yours.
+
+## If something goes wrong
+
+- **Something isn't collected:** check its type, the minimum rarity and whether you have room for it.
+- **The mod isn't in the menu:** make sure `sdk_mods/AutoPickup/__init__.py` exists, and that there is only one copy of the mod.
+- **Anything else:** [Report it](https://github.com/PeytonBlakeslee/AutoPickup/issues) with the game, what you did, whether you were alone or in co-op, and the matching lines from `Binaries/Win32/Plugins/unrealsdk.log`. Remove personal names and paths first.
+
+## Compatibility
+
+Borderlands 2 and Borderlands: The Pre-Sequel on Windows, in single player. Co-op is untested, as host or as guest. Proton and Wine are untested.

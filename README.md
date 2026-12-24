@@ -1,60 +1,47 @@
 ![Auto Pickup](assets/banner.svg)
 
-<p align="center">
-  <a href="#features">Features</a> ·
-  <a href="#installation">Installation</a> ·
-  <a href="#usage">Usage</a> ·
-  <a href="#compatibility">Compatibility</a> ·
-  <a href="#documentation">Documentation</a>
-</p>
-
----
+Collects nearby ammo, money, health and other consumables for you in Borderlands 2 and Borderlands: The Pre-Sequel.
 
 ## Features
 
-- Automatically collects eligible nearby ammo, currency, and consumables.
-- Adjusts pickup range, frequency, and resource categories.
-- Optionally collects equipment using category and rarity filters, **Off by default**.
-- Provides an optional, rebindable quick toggle, with inventory-capacity and protected-item safeguards.
+- Collects ammo, money, health and other consumables within reach.
+- Adjustable range, frequency and resource types.
+- Can also collect equipment, filtered by type and rarity. This is off by default.
+- An optional key to switch it on or off while you play.
+- Leaves mission items, ECHO logs, priced items and vending machines alone, and never opens containers.
 
 ## Installation
 
-1. Install [PythonSDK and Willow2 Mod Manager](https://bl-sdk.github.io/willow2-mod-db/).
-2. Close Borderlands 2 and back up your existing `sdk_mods/AutoPickup/` folder and saved SDK settings.
-3. Download the matching **Player ZIP** from the [Releases page](https://github.com/PeytonBlakeslee/AutoPickup/releases), then extract its `AutoPickup/` folder into `Borderlands 2/sdk_mods/`. Remove duplicate installations.
-4. Confirm `sdk_mods/AutoPickup/__init__.py`, then launch the game and enable **Auto Pickup** in the SDK Mods menu.
+You need the [Willow2 Mod Manager](https://bl-sdk.github.io/willow2-mod-db/) for your game.
 
-**Download:** Use the matching Player ZIP on the [Releases page](https://github.com/PeytonBlakeslee/AutoPickup/releases). If no public download is listed, publication is still pending. GitHub's automatic source ZIP is not an installable Player package.
+1. Close the game.
+2. Delete the `sdk_mods/AutoPickup` folder if you have an older version. Your settings are stored separately and are kept.
+3. Download the ZIP from the [Releases page](https://github.com/PeytonBlakeslee/AutoPickup/releases) and extract it into the game's `sdk_mods` folder, so that `sdk_mods/AutoPickup/__init__.py` exists.
+4. Start the game and open the Mods menu. Enable Auto Pickup if it isn't already.
 
-See the [user guide](docs/USER_GUIDE.md#install-update-and-rollback) for updates, rollback, and troubleshooting.
+GitHub's own "Source code" downloads can't be installed.
 
-## Usage
+## Settings and help
 
-- **Pickup Behavior:** Set pickup frequency and radius.
-- **Equipment** and **Consumables & Currency:** Choose what to collect. Equipment pickup is Off by default.
-- **Toggle Auto Pickup:** Optionally assign a key or compatible controller shortcut. The shortcut changes the current session; the SDK Mods **Enabled** option controls the saved startup preference.
-
-See [settings and defaults](docs/USER_GUIDE.md#settings-and-defaults) and [quick-toggle setup](docs/USER_GUIDE.md#quick-toggle).
+The [user guide](mod/AutoPickup/README.md) explains every setting and what to do when something goes wrong.
 
 ## Compatibility
 
-**Windows Borderlands 2 single-player** is the primary Player target. Joining-client co-op and The Pre-Sequel are experimental or unverified; Proton/Wine is unverified. Native Linux BL2 is unsupported by this package.
+Borderlands 2 and Borderlands: The Pre-Sequel on Windows, in single player. Co-op is untested, as host or as guest. Proton and Wine are untested.
 
-**TPS caution:** Avoid using Auto Pickup during Grinder, chest, or scripted reward sequences. Some reward origins cannot be identified reliably. [Compatibility and safety details](docs/USER_GUIDE.md#compatibility-and-safety).
+## More
 
-## Documentation
+[User guide](mod/AutoPickup/README.md) · [Changelog](CHANGELOG.md) · [Report a problem](https://github.com/PeytonBlakeslee/AutoPickup/issues) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-[User guide](docs/USER_GUIDE.md) · [Troubleshooting](docs/USER_GUIDE.md#troubleshooting) · [Report an issue](https://github.com/PeytonBlakeslee/AutoPickup/issues) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
-
----
+This is an unofficial mod, not affiliated with Gearbox or 2K.
 
 <details>
-<summary>Other Borderlands 2 mods</summary>
+<summary>Other mods for Borderlands 2 and The Pre-Sequel</summary>
 
-- [No Warp Tunnel](https://github.com/PeytonBlakeslee/NoWarpTunnel)
-- [Loot Recovery](https://github.com/PeytonBlakeslee/LootRecovery)
-- [Controller Manager](https://github.com/PeytonBlakeslee/ControllerManager)
 - [Controller Deadzone Control](https://github.com/PeytonBlakeslee/ControllerDeadzone)
+- [Controller Manager](https://github.com/PeytonBlakeslee/ControllerManager)
+- [Loot Recovery](https://github.com/PeytonBlakeslee/LootRecovery)
+- [No Warp Tunnel](https://github.com/PeytonBlakeslee/NoWarpTunnel)
 - [OmniMovement](https://github.com/PeytonBlakeslee/OmniMovement)
 
 </details>
