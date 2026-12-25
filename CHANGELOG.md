@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.6.1
+
+Large piles get checked fairly even at high pickup frequencies. Co-op guests keep their dropped gear excluded when filters change. Importing old settings now tolerates interrupted writes.
+
 ## 2.6.0
 
 Changes since 1.0.0.

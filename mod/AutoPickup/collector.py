@@ -6,6 +6,7 @@ times per second the index is walked, and each entry says when it is next worth 
 from __future__ import annotations
 
 import traceback
+from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass
 from math import inf, sqrt
@@ -86,6 +87,7 @@ class Collector:
         """Forgets everything about the current world."""
         self._settings = self._read_settings()
         self._candidates: dict[int, Candidate] = {}
+        self._remaining: deque[tuple[int, Candidate]] = deque()
         self._stale = True
         self._world: int | None = None
         self._next_pass = 0.0
@@ -197,6 +199,7 @@ class Collector:
         """Re-indexes from the game's own list of live pickups."""
         self._settings = self._read_settings()
         previous = self._candidates
+        self._remaining.clear()
         self._candidates = {}
         for pickup in willow_globals.PickupList:
             if pickup is None or pickup.bDeleteMe or pickup.WorldInfo._get_address() != world:
@@ -205,26 +208,23 @@ class Collector:
             old = previous.get(address)
             self._candidates[address] = Candidate(
                 WeakPointer(pickup),
-                maybe_thrown=old is not None and old.maybe_thrown,
+                maybe_thrown=old is not None and old.maybe_thrown and old.pickup() == pickup,
             )
         self._stale = False
 
     def _walk(self, this_pass: Pass) -> None:
+        # Resume the same snapshot next frame, even if earlier items are already due again.
+        if not self._remaining:
+            self._remaining.extend(self._candidates.items())
+            self._next_due = inf
         visits = 0
-        soonest = inf
-        self._next_due = inf
-        # Collecting can create or replace pickups, so iterate over a copy
-        for address, candidate in list(self._candidates.items()):
-            if candidate.due > this_pass.now:
-                if candidate.due < soonest:
-                    soonest = candidate.due
+        while self._remaining:
+            address, candidate = self._remaining.popleft()
+            if self._candidates.get(address) is not candidate:
                 continue
-            if visits >= MAX_VISITS:
-                self._next_pass = this_pass.now
-                self._next_due = 0.0
-                return
-            visits += 1
-
+            if candidate.due > this_pass.now:
+                self._next_due = min(self._next_due, candidate.due)
+                continue
             try:
                 delay = self._visit(this_pass, address, candidate)
             except Exception as exc:  # noqa: BLE001 - one bad pickup must not stop the others
@@ -233,15 +233,19 @@ class Collector:
                 delay = RETRY_SECONDS if candidate.failures < MAX_FAILURES else None
 
             if delay == _BLOCKED:
+                self._remaining.clear()
                 self._next_due = 0.0
                 return
             if delay is not None:
                 candidate.due = this_pass.now + max(delay, self._settings.interval)
-                soonest = min(soonest, candidate.due)
+                self._next_due = min(self._next_due, candidate.due)
             elif self._candidates.get(address) is candidate:
                 del self._candidates[address]
-        # Collecting may have created pickups, which reset this already
-        self._next_due = min(self._next_due, soonest)
+            visits += 1
+            if visits >= MAX_VISITS and self._remaining:
+                self._next_pass = this_pass.now
+                self._next_due = 0.0
+                return
 
     def _visit(self, this_pass: Pass, address: int, candidate: Candidate) -> float | None:
         """Collects a pickup if possible. Returns when to look again, or None to forget it."""
@@ -258,7 +262,9 @@ class Collector:
                 return RETRY_SECONDS  # Still replicating
             category = loot.classify(definition)
             if not self._is_wanted(this_pass, pickup, category):
-                return None
+                # A settings rebuild may make this gear eligible. Preserve the client's
+                # throw evidence until then, without polling filtered gear every pass.
+                return inf if candidate.maybe_thrown and category in loot.GEAR else None
             candidate.category = category
 
         location = pickup.Location

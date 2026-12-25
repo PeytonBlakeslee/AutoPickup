@@ -1,4 +1,4 @@
-# Auto Pickup 2.6.0
+# Auto Pickup 2.6.1
 
 Collects nearby ammo, money, health and other consumables for you in Borderlands 2 and Borderlands: The Pre-Sequel.
 

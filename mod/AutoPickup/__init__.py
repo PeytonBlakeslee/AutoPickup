@@ -1,7 +1,9 @@
 """Automatically collects nearby loot in Borderlands 2 and The Pre-Sequel."""
 from __future__ import annotations
 
-import shutil
+import json
+import tempfile
+from pathlib import Path
 from time import monotonic
 from typing import Any
 
@@ -29,10 +31,11 @@ try:
 except ImportError:
     show_hud_message = None
 
-__version__ = "2.6.0"
+__version__ = "2.6.1"
 __author__ = "Peyton"
 
 SETTINGS_FILE = SETTINGS_DIR / "AutoPickup.json"
+LEGACY_SETTINGS_FILE = SETTINGS_DIR / "5AutoPickup.json"
 DEBOUNCE_SECONDS = 0.35
 
 
@@ -257,13 +260,26 @@ toggle_bind = KeybindType(
 )
 all_options = [frequency, radius, *resource_options.values(), min_rarity, *gear_options.values(), own_drops]
 
-# Early versions had a different file name
-if not SETTINGS_FILE.exists() and (old_file := SETTINGS_DIR / "5AutoPickup.json").is_file():
+
+def migrate_legacy_settings() -> None:
+    if SETTINGS_FILE.exists() or not LEGACY_SETTINGS_FILE.is_file():
+        return
     try:
-        shutil.copyfile(old_file, SETTINGS_FILE)
-    except OSError as exc:
+        raw = LEGACY_SETTINGS_FILE.read_bytes()
+        if not isinstance(json.loads(raw), dict):
+            raise ValueError("not a settings file")
+        # Renaming publishes only a complete file and, on Windows, never replaces an existing one
+        with tempfile.TemporaryDirectory(dir=SETTINGS_DIR) as folder:
+            staged = Path(folder) / SETTINGS_FILE.name
+            staged.write_bytes(raw)
+            staged.rename(SETTINGS_FILE)
+    except (FileNotFoundError, FileExistsError):
+        pass
+    except (OSError, ValueError) as exc:
         logging.warning(f"[Auto Pickup] Couldn't import old settings: {exc}")
 
+
+migrate_legacy_settings()
 mod = build_mod(
     cls=AutoPickupMod,
     name="Auto Pickup",
